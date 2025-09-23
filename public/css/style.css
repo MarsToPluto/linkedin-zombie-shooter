@@ -1,0 +1,263 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle, #0077B5, #0e76a8, #000);
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+}
+
+.header {
+    position: absolute;
+    top: 2%;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 10;
+}
+
+h1 {
+    font-size: 2.5em;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+}
+
+.score-container {
+    font-size: 1.5em;
+    margin-top: -10px;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+#player {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-color: #ffc371;
+    border-radius: 50%;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 20px rgba(255, 195, 113, 0.8);
+    transition: left 0.1s linear;
+}
+
+.post, .comment {
+    position: absolute;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: default;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    font-size: 14px;
+}
+
+.post {
+    background: linear-gradient(135deg, #0077B5, #0e76a8);
+}
+
+.comment {
+    background: linear-gradient(135deg, #4CAF50, #81C784);
+    font-size: 12px;
+}
+
+
+
+/* --- New Enemy Styling --- */
+.enemy {
+    position: absolute;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #1b1f23; /* Darker, more professional look */
+    width: 300px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.enemy-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 10px;
+    background-color: #333; /* Placeholder color */
+}
+
+.user-info {
+    font-size: 14px;
+    font-weight: bold;
+    color: #e1e1e1;
+}
+
+.post-body {
+    font-size: 15px;
+    color: #d1d1d1;
+    line-height: 1.4;
+}
+
+/* --- New Health Bar Styling --- */
+/* --- Energy Bar Styling --- */
+.health-bar-container {
+    background-color: #555;
+    border-radius: 4px;
+    height: 6px;
+    margin-top: 10px;
+    overflow: hidden;
+    /* Position it above the header, inside the post */
+    position: absolute;
+    top: -15px;
+    width: 100%;
+    left: 0;
+}
+
+.health-bar {
+    background-color: #28a745; /* Green for healthy */
+    height: 100%;
+    width: 100%; /* Starts at full energy */
+    transition: width 0.2s ease-out, background-color 0.2s ease-out;
+}
+/* --- New Sarcastic Text Pop-up Styling --- */
+.explosion-text {
+    position: absolute;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2em;
+    pointer-events: none;
+    text-shadow: 0 0 5px black;
+    transition: opacity 0.5s, transform 0.5s;
+    opacity: 1;
+}
+
+
+/* --- New Player Health Bar Styling --- */
+#player-health-container {
+    width: 200px;
+    height: 15px;
+    background-color: #555;
+    border: 2px solid #fff;
+    border-radius: 8px;
+    margin: 10px auto 0;
+    overflow: hidden;
+}
+
+#player-health-bar {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, #42e695, #3bb2b8);
+    transition: width 0.3s ease-in-out;
+}
+
+/* --- New Pause Button & Game Over Screen Styling --- */
+#pause-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 8px 16px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 1px solid #fff;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 20;
+}
+
+#game-over-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.8);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    z-index: 100;
+}
+#restart-btn {
+    padding: 10px 20px;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+/* --- New Smart Enemy Styling --- */
+.smart-enemy {
+    border: 2px solid #c166d9; /* Distinct purple border */
+    box-shadow: 0 0 20px rgba(193, 102, 217, 0.7);
+}
+
+
+#pause-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3em;
+    z-index: 99;
+}
+
+/* --- New Power-up Styling --- */
+.power-up {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.2em;
+    color: white;
+    text-shadow: 0 0 4px black;
+}
+.power-up.shield {
+    background: radial-gradient(circle, #00d2ff, #3a7bd5);
+    box-shadow: 0 0 15px #00d2ff;
+}
+.power-up.rapid-fire {
+    background: radial-gradient(circle, #f7971e, #ffd200);
+    box-shadow: 0 0 15px #f7971e;
+}
+#player.shielded {
+    box-shadow: 0 0 25px #00d2ff, inset 0 0 10px #fff;
+}
+
+/* --- New Visual Feedback Styling --- */
+.player-hit {
+    animation: player-hit-flash 0.3s ease;
+}
+@keyframes player-hit-flash {
+    0%, 100% { background-color: #ffc371; }
+    50% { background-color: #d32f2f; }
+}
+.shake {
+    animation: screen-shake 0.2s linear;
+}
+@keyframes screen-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}

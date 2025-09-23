@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+
+<div class="header">
+  <h1>LinkedIn Zombie Shooter</h1>
+  <div class="score-container">Score: <span id="score">0</span></div>
+  <!-- ADD THIS: Player Health Bar -->
+  <div id="player-health-container">
+    <div id="player-health-bar"></div>
+  </div>
+
+  <!-- ADD THIS: Pause Button -->
+  <button id="pause-btn">Pause</button>
+</div>
+
+<div id="game-container">
+  <canvas id="canvas"></canvas>
+  <div id="player"></div>
+
+  <!-- ADD THIS: Game Over Screen (initially hidden) -->
+  <div id="game-over-screen" style="display: none;">
+    <h2>Game Over</h2>
+    <p>Your feed has been overwhelmed!</p>
+    <button id="restart-btn">Try Again</button>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
